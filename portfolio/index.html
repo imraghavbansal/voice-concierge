@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="An engineering case study for a multilingual hotel voice-agent prototype, built around grounded tools, safe booking flows, and honest evaluation.">
+  <title>Aravali Grove Voice Concierge | AI Engineering Case Study</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell" id="top">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Aravali Grove Voice Concierge home">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span class="brand-copy">
+          <strong>Aravali Grove</strong>
+          <small>Voice Concierge</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#boundaries">Boundaries</a>
+      </nav>
+      <a class="source-link" href="https://github.com/imraghavbansal/voice-concierge">
+        View source <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> AI ENGINEERING CASE STUDY</p>
+          <h1 id="hero-title">A voice agent is more than a voice.</h1>
+          <p class="hero-lede">
+            Aravali Grove explores how real-time AI can handle routine hotel conversations
+            while keeping booking decisions grounded, reviewable, and confirmed.
+          </p>
+          <p class="demo-boundary">
+            <strong>Portfolio prototype.</strong> The resort and all reservations are fictional.
+            This page is static; it does not host an interactive voice session.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#architecture">Explore the system <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/imraghavbansal/voice-concierge/blob/main/README.md">Read setup and limitations</a>
+          </div>
+          <div class="hero-meta">
+            <span>LiveKit Agents</span>
+            <span>Gemini realtime</span>
+            <span>FastAPI + PostgreSQL</span>
+          </div>
+        </div>
+
+        <aside class="session-card" aria-label="Illustrative voice-agent workflow, not a live call">
+          <div class="session-top">
+            <div>
+              <p class="micro-label">SAMPLE WORKFLOW</p>
+              <strong>Reservation request</strong>
+            </div>
+            <span class="sandbox-pill"><i></i> SANDBOX</span>
+          </div>
+          <div class="voice-visual" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="message guest-message">
+            <span class="message-label">GUEST</span>
+            Could you check a room for two guests next weekend?
+          </div>
+          <div class="message agent-message">
+            <span class="message-label">PRIYA · AI RECEPTIONIST</span>
+            I can check the sample inventory. Before booking, I will read back the details and ask you to confirm.
+          </div>
+          <div class="tool-row">
+            <span class="tool-icon" aria-hidden="true">01</span>
+            <span><strong>Domain tool</strong><small>Sample availability check</small></span>
+            <span class="tool-state">GROUNDED</span>
+          </div>
+          <p class="card-caption">Illustrative UI only; no live call or reservation is happening.</p>
+        </aside>
+      </section>
+
+      <section class="scorecard" aria-label="Project facts">
+        <div><strong>4</strong><span>language modes</span></div>
+        <div><strong>2</strong><span>database options</span></div>
+        <div><strong>30</strong><span>standard tests passing</span></div>
+        <div><strong>0</strong><span>real hotel integrations</span></div>
+      </section>
+
+      <section class="section intro-section" id="capabilities">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> THE PRODUCT QUESTION</p>
+          <h2>Reduce repetition.<br><em>Keep people in control.</em></h2>
+        </div>
+        <div class="intro-copy">
+          <p>
+            Hotel teams answer recurring questions while handling arrivals, reservations, and
+            unexpected requests. This prototype tests a voice-first interface for the routine
+            parts, with explicit boundaries around actions that affect a booking.
+          </p>
+          <p>
+            It is designed to demonstrate engineering decisions, not claim labor savings,
+            customer outcomes, or a production hotel deployment.
+          </p>
+        </div>
+      </section>
+
+      <section class="capability-grid" aria-label="Prototype capabilities">
+        <article class="capability-card">
+          <span class="card-index">01 / CONVERSATION</span>
+          <h3>Natural, multilingual voice</h3>
+          <p>The app includes browser audio, Auto, English, Hindi, and Hinglish preferences, a transcript, and tool activity. A live provider call has not been verified.</p>
+        </article>
+        <article class="capability-card">
+          <span class="card-index">02 / GROUNDED TOOLS</span>
+          <h3>Answers from the domain</h3>
+          <p>Demo FAQs, rates, availability, and booking state come from hotel-domain tools rather than invented model output.</p>
+        </article>
+        <article class="capability-card">
+          <span class="card-index">03 / SAFE ACTIONS</span>
+          <h3>Confirmation before writes</h3>
+          <p>Booking and cancellation details are staged, read back, and explicitly confirmed before the demo operation runs.</p>
+        </article>
+        <article class="capability-card">
+          <span class="card-index">04 / STAFF VIEW</span>
+          <h3>Staff operations dashboard</h3>
+          <p>Optional single-operator sign-in, sample reservations, and masked phone numbers. It is not a multi-hotel access system.</p>
+        </article>
+      </section>
+
+      <section class="architecture-section" id="architecture">
+        <div class="section-heading section-heading-light">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> SYSTEM DESIGN</p>
+          <h2>One conversation.<br><em>Several systems.</em></h2>
+          <p>Separate the guest experience, real-time agent, and reservation source of truth.</p>
+        </div>
+        <div class="architecture-flow" aria-label="System architecture">
+          <article class="architecture-card">
+            <span class="card-index">01 · GUEST</span>
+            <h3>Browser</h3>
+            <p>Consent gate, microphone, LiveKit WebRTC, transcript, and session-level timing.</p>
+            <span class="tech-tag">HTML · CSS · JavaScript</span>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="architecture-card">
+            <span class="card-index">02 · API + VOICE</span>
+            <h3>FastAPI + LiveKit Agent</h3>
+            <p>Validated endpoints and short-lived room tokens; a separate worker runs the realtime agent.</p>
+            <span class="tech-tag">FastAPI · LiveKit · Gemini</span>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="architecture-card">
+            <span class="card-index">03 · DOMAIN</span>
+            <h3>Hotel tools + database</h3>
+            <p>Domain rules own sample rates, availability, reservation state, and transactional writes.</p>
+            <span class="tech-tag">SQLite · PostgreSQL</span>
+          </article>
+        </div>
+        <p class="architecture-note">Provider credentials stay server-side. This portfolio page contains no application secrets or backend connection.</p>
+      </section>
+
+      <section class="section safety-section">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> SAFETY IS A WORKFLOW</p>
+          <h2>Make the risky step<br><em>the clearest step.</em></h2>
+        </div>
+        <div class="safety-list">
+          <article>
+            <span>01</span>
+            <div><h3>Confirm state changes</h3><p>The agent must read booking details back and receive an explicit confirmation before writing.</p></div>
+          </article>
+          <article>
+            <span>02</span>
+            <div><h3>Keep facts grounded</h3><p>Availability and prices come from application tools; the model does not own the reservation result.</p></div>
+          </article>
+          <article>
+            <span>03</span>
+            <div><h3>Ask before microphone use</h3><p>The guest interface explains provider processing and requests consent before starting a call.</p></div>
+          </article>
+          <article>
+            <span>04</span>
+            <div><h3>Separate measurements</h3><p>Provider-reported model TTFT is distinct from browser-observed first audio and connection setup.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="evidence-section" id="evidence">
+        <div class="evidence-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> WHAT WAS VERIFIED</p>
+          <h2>Evidence, with the limits attached.</h2>
+        </div>
+        <div class="evidence-grid">
+          <article class="evidence-card">
+            <span class="evidence-number">30</span>
+            <div><h3>Standard tests passed</h3><p>The standard suite covers domain rules, API behavior, confirmation gates, and database paths.</p></div>
+          </article>
+          <article class="evidence-card">
+            <span class="evidence-number">2</span>
+            <div><h3>PostgreSQL tests</h3><p>Both integration tests passed separately against a disposable PostgreSQL 16 database.</p></div>
+          </article>
+          <article class="evidence-card">
+            <span class="evidence-number">1×</span>
+            <div><h3>Per-session latency only</h3><p>No aggregate p50/p95, SLA, or quality benchmark is claimed; no end-to-end provider call has been verified.</p></div>
+          </article>
+        </div>
+        <p class="evidence-footnote">These results describe local validation, not a hosted service, hotel pilot, or user study.</p>
+      </section>
+
+      <section class="section boundaries-section" id="boundaries">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> PROTOTYPE BOUNDARIES</p>
+          <h2>Not production-ready.<br><em>On purpose, and stated plainly.</em></h2>
+          <p>The current build is a single fictional property. It must not process real hotel guest data.</p>
+        </div>
+        <div class="boundary-grid">
+          <div><span class="boundary-mark" aria-hidden="true">—</span><p>No PMS, telephony/SIP, payment, or live human-transfer integration.</p></div>
+          <div><span class="boundary-mark" aria-hidden="true">—</span><p>No tenant isolation or hotel role model for multiple properties.</p></div>
+          <div><span class="boundary-mark" aria-hidden="true">—</span><p>No verified managed-backup restore drill or production monitoring operation.</p></div>
+          <div><span class="boundary-mark" aria-hidden="true">—</span><p>No hosted deployment or measured end-to-end voice call at this time.</p></div>
+        </div>
+      </section>
+
+      <section class="next-step">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> EXPLORE THE ENGINEERING</p>
+          <h2>Read the code.<br><em>Run the sandbox locally.</em></h2>
+          <p>The README covers setup, tests, deployment boundaries, and the work required before a supervised hotel pilot.</p>
+        </div>
+        <div class="next-actions">
+          <a class="button button-light" href="https://github.com/imraghavbansal/voice-concierge">Open the repository <span aria-hidden="true">↗</span></a>
+          <a class="next-text-link" href="https://github.com/imraghavbansal/voice-concierge/blob/main/README.md">Local setup and full documentation</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span class="brand-copy"><strong>Aravali Grove</strong><small>Voice Concierge · Portfolio prototype</small></span>
+      </a>
+      <p>Built by Raghav Bansal · MIT License · Fictional property and demo data</p>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

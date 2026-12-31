@@ -4,6 +4,8 @@ A multilingual, real-time AI voice receptionist for a **fictional** boutique res
 
 > **Demo boundary:** Aravali Grove, its inventory, rates, and reservations are fictional. The application has no live hotel, PMS, telephone/SIP route, payment provider, or human-transfer integration. Do not enter real guest information. A hosted portfolio deployment is not a production hotel service.
 
+The [static portfolio case study](./portfolio/index.html) is separate from the interactive app. GitHub Pages can publish it for free after the repository is public and Pages is enabled with **GitHub Actions**; it does not run the API, database, or voice worker.
+
 ## What it does
 
 - Streams a browser voice conversation with a LiveKit Agent and Gemini realtime model.
