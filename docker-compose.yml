@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: hotel
       POSTGRES_USER: hotel
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-password-change-this}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -16,12 +16,22 @@ services:
 
   web:
     build: .
-    env_file: .env
     environment:
       HOST: 0.0.0.0
       APP_ENV: ${APP_ENV:-demo}
-      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://hotel:${POSTGRES_PASSWORD:-local-dev-password-change-this}@postgres:5432/hotel}
+      PORT: ${PORT:-8000}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      LIVEKIT_URL: ${LIVEKIT_URL:-}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+      GOOGLE_REALTIME_MODEL: ${GOOGLE_REALTIME_MODEL:-gemini-3.8-live}
+      GOOGLE_VOICE: ${GOOGLE_VOICE:-Kore}
+      DATABASE_PATH: ${DATABASE_PATH:-./hotel.sqlite3}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://hotel:${POSTGRES_PASSWORD}@postgres:5432/hotel}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      STAFF_USERNAME: ${STAFF_USERNAME:-}
+      STAFF_PASSWORD: ${STAFF_PASSWORD:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -38,9 +48,15 @@ services:
   agent:
     build: .
     command: ["python", "agent.py", "start"]
-    env_file: .env
     environment:
-      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://hotel:${POSTGRES_PASSWORD:-local-dev-password-change-this}@postgres:5432/hotel}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      LIVEKIT_URL: ${LIVEKIT_URL:-}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+      GOOGLE_REALTIME_MODEL: ${GOOGLE_REALTIME_MODEL:-gemini-3.8-live}
+      GOOGLE_VOICE: ${GOOGLE_VOICE:-Kore}
+      DATABASE_PATH: ${DATABASE_PATH:-./hotel.sqlite3}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://hotel:${POSTGRES_PASSWORD}@postgres:5432/hotel}
     depends_on:
       web:
         condition: service_healthy

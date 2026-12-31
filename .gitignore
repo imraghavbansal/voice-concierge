@@ -1,9 +1,27 @@
+# Local secrets and environment files. Keep the committed template visible.
 .env
+.env.*
+!.env.example
+
+# Python
 .venv/
+venv/
 __pycache__/
+*.py[cod]
+*$py.class
 bookings.json
 hotel.sqlite3*
 data/
 .pytest_cache/
 .ruff_cache/
 .coverage
+
+# Build and tool output
+build/
+dist/
+*.egg-info/
+node_modules/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
