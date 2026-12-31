@@ -55,7 +55,7 @@ python -m pip install -r requirements-dev.txt
 Copy-Item .env.example .env
 ```
 
-Add your own `GOOGLE_API_KEY`, `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` to `.env`. Never commit `.env` or put credentials in browser code.
+Set a unique, URL-safe local-only `POSTGRES_PASSWORD` in `.env` before starting Compose. Compose refuses to start if it is blank. Add your own `GOOGLE_API_KEY`, `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` only if you want to test live voice. Never reuse production credentials, commit `.env`, or put credentials in browser code.
 
 Start the API and agent in separate terminals:
 
@@ -81,7 +81,7 @@ With Docker Desktop running and `.env` configured:
 docker compose up --build
 ```
 
-The web app is published only on `127.0.0.1:8000`. Compose starts PostgreSQL, the web API, and a separate LiveKit worker; the PostgreSQL data uses a named volume. The example `POSTGRES_PASSWORD` is for local development only. If you customize it, keep it URL-safe or URL-encode it when constructing `DATABASE_URL`.
+The web app is published only on `127.0.0.1:8000`. Compose starts PostgreSQL, the web API, and a separate LiveKit worker; the PostgreSQL data uses a named volume. Set a unique local-only `POSTGRES_PASSWORD` in `.env`; it is required and is not passed as a separate variable to the web or worker containers. If you customize it, keep it URL-safe or URL-encode it when constructing `DATABASE_URL`.
 
 To stop the local stack:
 
@@ -95,12 +95,13 @@ The named database volume remains so local demo data survives a restart. Do not 
 
 **Recommended starting point: Render.** This repository includes [`render.yaml`](./render.yaml), which describes a web service, always-on background worker, and managed PostgreSQL database in Singapore. Deploy it as a Render Blueprint after the code is pushed to a Git repository. Configure the provider-secret environment group during setup; the Blueprint generates the staff password and session-signing secret. Save the generated staff password securely.
 
-1. Create a Render account and connect the repository containing this Blueprint.
-2. Create a new Blueprint from `render.yaml`; select the Singapore region for the web, worker, and database.
-3. Enter your own Google and LiveKit credentials in the `aravali-provider-secrets` group. Do not paste them into commits, issues, screenshots, or the README.
-4. Use the generated staff credentials to sign in to the dashboard.
-5. Verify `/api/health/live`, `/api/health/ready`, `/api/health`, `/docs`, staff sign-in, and a real browser voice session. Confirm that the worker joins and inspect Render logs before sharing the URL.
-6. Before retaining any real data, set backup/retention policies and perform a restore drill. Review every provider's data terms and configure call notice, deletion, and human fallback policies.
+1. Connect the GitHub repository to Render, granting access to this private repository if it is still private.
+2. In Render, choose **New > Blueprint**, connect the repository, select the `main` branch, and keep the Blueprint path as `render.yaml`.
+3. If you already have a Render Project, select its intended environment if the Blueprint flow offers that choice. A Project is an organizer, not a deployment; do not create a duplicate just for this Blueprint. If the new resources are not attached automatically, move them into the existing Project using each resource's **Move** menu.
+4. Review the web, worker, and database resources and their Singapore region before deploying. Enter your own Google and LiveKit credentials in the `aravali-provider-secrets` group. Do not paste them into commits, issues, screenshots, or the README.
+5. Deploy the Blueprint, save the generated staff password securely, and inspect deployment logs for all three resources.
+6. Verify `/api/health/live`, `/api/health/ready`, `/api/health`, `/docs`, staff sign-in, and a real browser voice session. Confirm that the worker joins and inspect Render logs before sharing the URL.
+7. Before retaining any real data, set backup/retention policies and perform a restore drill. Review every provider's data terms and configure call notice, deletion, and human fallback policies.
 
 The Blueprint's minimum paid Render plans are currently listed at about **US$20/month total** for the 512 MB web service, 512 MB worker, and 256 MB PostgreSQL instance (US$7 + US$7 + US$6), before Gemini/LiveKit usage, bandwidth, taxes, and any upgrade ([Render pricing](https://render.com/pricing)). Check current pricing before creating resources; the 512 MB worker/database are a low-cost starting point, not a capacity guarantee. Monitor memory and provider usage and resize if needed.
 
@@ -122,6 +123,7 @@ This deployment is for a **portfolio sandbox**, not real hotel operations. The a
 | `ALLOWED_HOSTS` | Comma-separated host allowlist; Render's external hostname is added automatically |
 | `STAFF_USERNAME`, `STAFF_PASSWORD` | Optional single-operator dashboard login; required in staging/production |
 | `SESSION_SECRET` | Session signing secret; required in staging/production and must be at least 32 bytes |
+| `POSTGRES_PASSWORD` | Required only by local Docker Compose; use a unique URL-safe value and never reuse a production credential |
 | `PORT`, `HOST` | HTTP bind configuration |
 
 Production/staging startup fails closed if staff credentials or a sufficiently strong session secret are missing. Staff sessions use signed, HTTP-only, same-site cookies and secure cookies in staging/production. Rotating the session secret invalidates sessions. Use platform-managed secret storage and HTTPS; do not use production credentials in local examples.
@@ -163,6 +165,14 @@ Never point integration tests at a hotel or production database. The tests write
 > Built a multilingual realtime voice-agent portfolio system using LiveKit Agents, Gemini realtime, FastAPI, and PostgreSQL/SQLite; designed tool-grounded reservation workflows with explicit confirmation gates, transaction-safe inventory, staff authentication, a live transcript/latency UI, and containerized web/worker deployment.
 
 Only claim an end-to-end live call, deployed service, measured percentile, real PMS integration, or customer outcome after you have personally deployed and verified it. For a resume bullet with metrics, include the exact test method, call count, model, and region.
+
+## License
+
+This project is licensed under the MIT License; see [LICENSE](./LICENSE). MIT permits commercial use and redistribution subject to its notice requirements, so it does not prevent others from using or selling a derivative. The license applies to project materials authored here; third-party dependencies and services retain their own terms.
+
+## Security reports
+
+Do not include credentials or real guest data in public issues. Use GitHub's private vulnerability reporting feature for this repository; enable it in repository settings before public release. See [SECURITY.md](./SECURITY.md).
 
 ## What is still required for a hotel deployment
 
