@@ -40,56 +40,95 @@
             while keeping booking decisions grounded, reviewable, and confirmed.
           </p>
           <p class="demo-boundary">
-            <strong>Portfolio prototype.</strong> The resort and all reservations are fictional.
-            This page is static; it does not host an interactive voice session.
+            <strong>Static case study.</strong> The interactive app runs separately; the property
+            and all reservations are fictional. GitHub Pages does not host its API or voice worker.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#architecture">Explore the system <span aria-hidden="true">↓</span></a>
-            <a class="button button-secondary" href="https://github.com/imraghavbansal/voice-concierge/blob/main/README.md">Read setup and limitations</a>
+            <a class="button button-secondary" href="https://github.com/imraghavbansal/voice-concierge/blob/main/README.md#run-locally">Run the interactive sandbox locally</a>
           </div>
           <div class="hero-meta">
             <span>LiveKit Agents</span>
-            <span>Gemini realtime</span>
+            <span>Gemini Live 1</span>
             <span>FastAPI + PostgreSQL</span>
           </div>
         </div>
 
-        <aside class="session-card" aria-label="Illustrative voice-agent workflow, not a live call">
-          <div class="session-top">
-            <div>
-              <p class="micro-label">SAMPLE WORKFLOW</p>
-              <strong>Reservation request</strong>
+        <div class="hero-showcase">
+          <div class="portfolio-scene">
+            <svg class="scene-landscape" viewBox="0 0 650 500" role="img" aria-labelledby="scene-title scene-description">
+              <title id="scene-title">Aravali Grove at golden hour</title>
+              <desc id="scene-description">A fictional desert retreat among rolling hills, with a bungalow and a gently swaying tree.</desc>
+              <defs>
+                <linearGradient id="scene-sky" x1="325" y1="0" x2="325" y2="500" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#E9C995"/>
+                  <stop offset="1" stop-color="#F3E7D2"/>
+                </linearGradient>
+                <radialGradient id="scene-glow">
+                  <stop stop-color="#FFF2C9" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#FFF2C9" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <path fill="url(#scene-sky)" d="M0 0h650v500H0z"/>
+              <circle class="scene-glow" cx="454" cy="145" r="108" fill="url(#scene-glow)"/>
+              <circle class="scene-sun" cx="454" cy="145" r="39" fill="#F8E5B9"/>
+              <path fill="#C59C68" d="M0 276c88-55 132-36 214 4 69 34 127 34 197-15 80-56 157-43 239 12v223H0V276Z"/>
+              <path fill="#856C50" d="M0 338c91-68 182-44 262 4 89 54 143 28 213-20 66-45 117-44 175-17v195H0V338Z"/>
+              <path fill="#52634C" d="M0 389c118-61 201-37 281 7 77 43 144 26 211-11 51-28 103-22 158 9v106H0V389Z"/>
+              <path fill="#253E34" d="M0 435c93-42 173-33 259-1 105 39 183 20 257-7 53-19 95-13 134 5v59H0v-56Z"/>
+              <g class="scene-cabin">
+                <path d="M392 177h128v128H392z" fill="#F2E8D3"/>
+                <path d="M376 184h160l-80-55-80 55Z" fill="#7B5941"/>
+                <path d="M409 204h21v29h-21zm41 0h21v29h-21zm41 0h17v29h-17z" fill="#A98A62"/>
+                <path d="M437 263h37v42h-37z" fill="#745F48"/>
+              </g>
+              <g class="scene-tree">
+                <path d="M116 394c12-47 12-78 5-108m3 37c-21-13-31-29-35-44m36 29c14-17 19-34 19-48m-38 76c-15-5-25-14-32-27m31 42c12-11 22-16 36-19" stroke="#344739" stroke-width="7" stroke-linecap="round"/>
+                <path d="M84 279c-15-2-25-13-24-26 1-12 12-20 25-18 7-15 29-15 36-1 14-1 23 10 21 22-1 13-13 23-27 22" fill="#55664E"/>
+              </g>
+              <path d="M0 459c106-27 180-7 262 8 95 17 169 9 262-7 46-8 85-7 126 2" stroke="#B99566" stroke-width="2" opacity=".7"/>
+            </svg>
+            <div class="scene-label"><span class="scene-label-dot"></span> FICTIONAL RETREAT · RAJASTHAN</div>
+            <span class="scene-coordinate">26°55' N · 75°49' E</span>
+          </div>
+
+          <aside class="session-card" aria-label="Illustrative voice-agent workflow, not a live call">
+            <div class="session-top">
+              <div>
+                <p class="micro-label">SAMPLE WORKFLOW</p>
+                <strong>Reservation request</strong>
+              </div>
+              <span class="sandbox-pill"><i></i> SANDBOX</span>
             </div>
-            <span class="sandbox-pill"><i></i> SANDBOX</span>
-          </div>
-          <div class="voice-visual" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <div class="message guest-message">
-            <span class="message-label">GUEST</span>
-            Could you check a room for two guests next weekend?
-          </div>
-          <div class="message agent-message">
-            <span class="message-label">PRIYA · AI RECEPTIONIST</span>
-            I can check the sample inventory. Before booking, I will read back the details and ask you to confirm.
-          </div>
-          <div class="tool-row">
-            <span class="tool-icon" aria-hidden="true">01</span>
-            <span><strong>Domain tool</strong><small>Sample availability check</small></span>
-            <span class="tool-state">GROUNDED</span>
-          </div>
-          <p class="card-caption">Illustrative UI only; no live call or reservation is happening.</p>
-        </aside>
+            <div class="voice-visual" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="message guest-message">
+              <span class="message-label">GUEST</span>
+              Could you check a room for two guests next weekend?
+            </div>
+            <div class="message agent-message">
+              <span class="message-label">PRIYA · AI RECEPTIONIST</span>
+              I can check the sample inventory. Before booking, I will read back the details and ask you to confirm.
+            </div>
+            <div class="tool-row">
+              <span class="tool-icon" aria-hidden="true">01</span>
+              <span><strong>Domain tool</strong><small>Sample availability check</small></span>
+              <span class="tool-state">GROUNDED</span>
+            </div>
+            <p class="card-caption">Illustrative UI only; no live call or reservation is happening.</p>
+          </aside>
+        </div>
       </section>
 
       <section class="scorecard" aria-label="Project facts">
         <div><strong>4</strong><span>language modes</span></div>
         <div><strong>2</strong><span>database options</span></div>
-        <div><strong>30</strong><span>standard tests passing</span></div>
+        <div><strong>32</strong><span>standard tests passing</span></div>
         <div><strong>0</strong><span>real hotel integrations</span></div>
       </section>
 
@@ -197,7 +236,7 @@
         </div>
         <div class="evidence-grid">
           <article class="evidence-card">
-            <span class="evidence-number">30</span>
+            <span class="evidence-number">32</span>
             <div><h3>Standard tests passed</h3><p>The standard suite covers domain rules, API behavior, confirmation gates, and database paths.</p></div>
           </article>
           <article class="evidence-card">
@@ -214,15 +253,15 @@
 
       <section class="section boundaries-section" id="boundaries">
         <div class="section-heading">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> PROTOTYPE BOUNDARIES</p>
-          <h2>Not production-ready.<br><em>On purpose, and stated plainly.</em></h2>
-          <p>The current build is a single fictional property. It must not process real hotel guest data.</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> BEFORE A SUPERVISED HOTEL PILOT</p>
+          <h2>Prototype scope.<br><em>Production path defined.</em></h2>
+          <p>This sandbox represents one fictional property; it is not for real guest operations. These are the concrete gaps to close before a supervised pilot.</p>
         </div>
         <div class="boundary-grid">
           <div><span class="boundary-mark" aria-hidden="true">—</span><p>No PMS, telephony/SIP, payment, or live human-transfer integration.</p></div>
           <div><span class="boundary-mark" aria-hidden="true">—</span><p>No tenant isolation or hotel role model for multiple properties.</p></div>
           <div><span class="boundary-mark" aria-hidden="true">—</span><p>No verified managed-backup restore drill or production monitoring operation.</p></div>
-          <div><span class="boundary-mark" aria-hidden="true">—</span><p>No hosted deployment or measured end-to-end voice call at this time.</p></div>
+          <div><span class="boundary-mark" aria-hidden="true">—</span><p>No hosted interactive app or measured end-to-end voice call at this time.</p></div>
         </div>
       </section>
 

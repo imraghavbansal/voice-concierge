@@ -41,6 +41,16 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(370px, .86fr); align-items: center; gap: clamp(38px, 7vw, 90px); padding: 82px 0 70px; }
 .hero-copy { max-width: 600px; }
+.hero-showcase { position: relative; min-width: 0; min-height: 600px; }
+.portfolio-scene { position: absolute; inset: 0 0 auto; height: 350px; overflow: hidden; border-radius: 46% 46% 12px 12px; background: #ead3ad; box-shadow: inset 0 0 0 1px #6d593322; }
+.scene-landscape { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-tree { transform-box: fill-box; transform-origin: 50% 100%; animation: tree-sway 8s ease-in-out infinite alternate; }
+.scene-sun { transform-box: fill-box; transform-origin: center; animation: sun-drift 9s ease-in-out infinite alternate; }
+.scene-glow { animation: glow-breathe 7s ease-in-out infinite alternate; }
+.scene-label, .scene-coordinate { position: absolute; z-index: 1; color: #263d31; font-size: 8px; font-weight: 750; letter-spacing: .11em; text-shadow: 0 1px 8px #f6e9d2; }
+.scene-label { top: 22px; left: 23px; display: flex; align-items: center; gap: 7px; }
+.scene-label-dot { width: 6px; height: 6px; border-radius: 50%; background: #715339; }
+.scene-coordinate { right: 18px; bottom: 14px; color: #f8efe0; text-shadow: 0 1px 5px #15291f; }
 .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 18px; color: var(--gold); font-size: 10px; font-weight: 750; letter-spacing: .16em; line-height: 1.5; }
 .eyebrow-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--gold); }
 h1, h2, h3, p { margin-top: 0; }
@@ -59,7 +69,7 @@ h1 { max-width: 620px; margin-bottom: 19px; font-size: clamp(52px, 7vw, 88px); l
 .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
 .hero-meta span, .tech-tag { padding: 7px 9px; border: 1px solid #e0ded3; border-radius: 999px; color: var(--ink-soft); background: #f8f7f0; font-size: 10px; }
 
-.session-card { position: relative; overflow: hidden; padding: 22px; border: 1px solid #3a5847; border-radius: 15px; color: #f7f4eb; background: linear-gradient(150deg, #284737, #182c23 80%); box-shadow: 0 24px 65px #20342c22; }
+.session-card { position: relative; z-index: 2; overflow: hidden; margin: 245px 14px 0; padding: 22px; border: 1px solid #3a5847; border-radius: 15px; color: #f7f4eb; background: linear-gradient(150deg, #284737, #182c23 80%); box-shadow: 0 24px 65px #20342c35; }
 .session-card::after { position: absolute; top: -90px; right: -70px; width: 230px; height: 230px; border: 1px solid #f2ead027; border-radius: 50%; content: ""; pointer-events: none; }
 .session-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .micro-label, .message-label { margin-bottom: 6px; color: #c8ad7d; font-size: 9px; font-weight: 700; letter-spacing: .14em; }
@@ -164,11 +174,16 @@ h2 em { color: var(--forest); font-weight: 400; }
 .footer > p { margin: 0; color: var(--muted); font-size: 9px; text-align: center; }
 .back-top { flex: none; font-size: 9px; }
 
+@keyframes tree-sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+@keyframes sun-drift { from { transform: translateY(2px); } to { transform: translateY(-5px); } }
+@keyframes glow-breathe { from { opacity: .65; } to { opacity: 1; } }
+
 @media (max-width: 900px) {
   .shell { width: min(100% - 44px, 760px); }
   .topbar { min-height: 74px; flex-wrap: wrap; padding: 13px 0; }
   .nav { order: 3; width: 100%; justify-content: flex-start; padding: 4px 0 2px; }
   .hero { grid-template-columns: 1fr 1fr; gap: 28px; padding: 65px 0 56px; }
+  .hero-showcase { min-height: 660px; }
   .session-card { padding: 17px; }
   .scorecard div { padding: 10px 12px; }
   .capability-grid { grid-template-columns: repeat(2, 1fr); padding-bottom: 72px; }
@@ -186,6 +201,9 @@ h2 em { color: var(--forest); font-weight: 400; }
   .nav a, .source-link { font-size: 9px; }
   .source-link { padding: 9px 10px; }
   .hero { grid-template-columns: 1fr; gap: 28px; padding: 54px 0 45px; }
+  .hero-showcase { min-height: 0; }
+  .portfolio-scene { height: 300px; border-radius: 44% 44% 12px 12px; }
+  .session-card { margin: 205px 0 0; }
   h1 { max-width: 450px; font-size: clamp(48px, 15vw, 70px); }
   .hero-lede { font-size: 13px; }
   .session-card { max-width: 480px; }
