@@ -180,7 +180,7 @@ def _configuration() -> dict:
         )
         and url_scheme in {"ws", "wss"},
         "google": _configured("GOOGLE_API_KEY"),
-        "voice_model": os.environ.get("GOOGLE_REALTIME_MODEL", "gemini-3.8-live"),
+        "voice_model": os.environ.get("GOOGLE_REALTIME_MODEL", "gemini-live-1"),
         "database": hotel.database_kind(),
         "staff_auth": _staff_auth_enabled(),
     }
@@ -280,6 +280,12 @@ def health() -> dict:
         "property": "Aravali Grove Resort",
         "configuration": config,
         "voice_configured": config["livekit"] and config["google"],
+        "public_demo_mode": hotel.public_demo_mode(),
+        "demo_booking_identity": (
+            {"name": hotel.PUBLIC_DEMO_NAME, "phone": hotel.PUBLIC_DEMO_PHONE}
+            if hotel.public_demo_mode()
+            else None
+        ),
     }
 
 

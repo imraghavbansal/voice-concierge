@@ -21,6 +21,8 @@ LEGACY_PATH: Path | None = Path(__file__).with_name("bookings.json")
 PROPERTY_TIMEZONE = ZoneInfo("Asia/Kolkata")
 MAX_STAY_NIGHTS = 30
 CANCELLATION_CUTOFF = timedelta(hours=48)
+PUBLIC_DEMO_NAME = "Demo Guest"
+PUBLIC_DEMO_PHONE = "0000000000"
 
 ROOMS: dict[str, tuple[int, int, int]] = {
     "deluxe": (10, 2, 6500),
@@ -133,6 +135,15 @@ def _engine_for(target: str):
 
 def database_kind() -> str:
     return make_url(_database_target()).get_backend_name()
+
+
+def public_demo_mode() -> bool:
+    return os.environ.get("PUBLIC_DEMO_MODE", "").strip().casefold() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
 
 
 def check_database() -> None:
@@ -268,6 +279,20 @@ def _validated_stay(check_in: date | str, check_out: date | str) -> tuple[date, 
 
 
 def _normalize_phone(phone: str) -> str:
+    if public_demo_mode():
+        if not isinstance(phone, str) or not re.fullmatch(r"[0-9+(). -]+", phone):
+            raise HotelError(
+                f"The public sandbox only accepts the synthetic test number {PUBLIC_DEMO_PHONE}."
+            )
+        digits = "".join(character for character in phone if character.isdigit())
+        if digits == f"91{PUBLIC_DEMO_PHONE}":
+            digits = PUBLIC_DEMO_PHONE
+        if digits != PUBLIC_DEMO_PHONE:
+            raise HotelError(
+                f"The public sandbox only accepts the synthetic test number {PUBLIC_DEMO_PHONE}."
+            )
+        return PUBLIC_DEMO_PHONE
+
     if not isinstance(phone, str) or not phone or not re.fullmatch(r"[0-9+(). -]+", phone):
         raise HotelError(
             "Enter a valid Indian mobile number using digits and standard separators only."
@@ -294,6 +319,12 @@ def _normalize_name(name: str) -> str:
     if not isinstance(name, str):
         raise HotelError("Enter the guest's name.")
     normalized = " ".join(name.split())
+    if public_demo_mode():
+        if normalized.casefold() != PUBLIC_DEMO_NAME.casefold():
+            raise HotelError(
+                f"The public sandbox only accepts the fictional name '{PUBLIC_DEMO_NAME}'."
+            )
+        return PUBLIC_DEMO_NAME
     if not normalized or len(normalized) > 100:
         raise HotelError("Guest name must be between 1 and 100 characters.")
     has_letter = False

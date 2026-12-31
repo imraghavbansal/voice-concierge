@@ -8,7 +8,7 @@ The [static portfolio case study](./portfolio/index.html) is separate from the i
 
 ## What it does
 
-- Streams a browser voice conversation with a LiveKit Agent and Gemini realtime model.
+- Streams a browser voice conversation with a LiveKit Agent and Google's Gemini Live 1 model.
 - Offers automatic language detection plus English, Hindi, and Hinglish preferences.
 - Uses tools for resort FAQs, sample availability, rates, booking lookup, and cancellation.
 - Requires the guest to confirm the exact booking or cancellation details before the agent performs the demo operation.
@@ -26,7 +26,7 @@ Browser (HTTPS, microphone, LiveKit client)
   └── LiveKit room: streaming audio, transcript, agent activity, latency event
                          │
                          └── LiveKit Agent worker
-                               ├── Gemini realtime model
+                               ├── Gemini Live 1
                                └── hotel.py domain tools
                                      └── SQLite (local) or PostgreSQL
 ```
@@ -37,7 +37,7 @@ The browser receives a short-lived, room-scoped token from FastAPI. Provider cre
 
 | Area | Technology |
 | --- | --- |
-| Realtime voice | LiveKit Agents, LiveKit WebRTC, Google Gemini realtime |
+| Realtime voice | LiveKit Agents, LiveKit WebRTC, Google Gemini Live 1 |
 | API | Python 3.12+, FastAPI, Pydantic, Uvicorn |
 | Persistence | SQLAlchemy driver connections, SQLite, PostgreSQL, psycopg |
 | Front end | HTML, CSS, vanilla JavaScript, LiveKit browser client |
@@ -109,7 +109,7 @@ The Blueprint's minimum paid Render plans are currently listed at about **US$20/
 
 There is no reliable always-on, persistent, fully free deployment for this topology on Render: free web services spin down after idle time and have ephemeral filesystems, free Postgres expires after 30 days and has no backups, and background workers are not among Render's free instance types ([free-tier limitations](https://render.com/docs/free)). Use free tiers only for a temporary preview with no expectation of uptime or durable records.
 
-This deployment is for a **portfolio sandbox**, not real hotel operations. The app currently uses one environment-configured staff operator, has no tenant/role model or distributed login throttling, and creates the schema with `CREATE TABLE IF NOT EXISTS` rather than a versioned migration system. The readiness route checks database connectivity; it does not prove that Gemini, LiveKit, or the worker is healthy. The API's request logs exclude query strings and response bodies, but provider-side processing and retention are governed by those providers.
+This deployment is for a **portfolio sandbox**, not real hotel operations. The Blueprint enables `PUBLIC_DEMO_MODE`: the hosted app and voice agent accept only the synthetic guest `Demo Guest` and test number `0000000000`; local development remains unrestricted. Before reusing an existing database, verify it contains no real guest records. The app currently uses one environment-configured staff operator, has no tenant/role model or distributed login throttling, and creates the schema with `CREATE TABLE IF NOT EXISTS` rather than a versioned migration system. The readiness route checks database connectivity; it does not prove that Gemini, LiveKit, or the worker is healthy. The API's request logs exclude query strings and response bodies, but provider-side processing and retention are governed by those providers.
 
 ## Configuration
 
@@ -120,6 +120,7 @@ This deployment is for a **portfolio sandbox**, not real hotel operations. The a
 | `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` | Server/worker LiveKit credentials |
 | `GOOGLE_REALTIME_MODEL`, `GOOGLE_VOICE` | Optional realtime model and voice selection |
 | `APP_ENV` | `demo`, `development`, `staging`, or `production` |
+| `PUBLIC_DEMO_MODE` | Restricts hosted public bookings to a fixed synthetic guest identity; defaults off |
 | `DATABASE_URL` | Optional SQLAlchemy URL; accepts PostgreSQL URLs. If unset, SQLite is used. |
 | `DATABASE_PATH` | SQLite file path when `DATABASE_URL` is unset |
 | `ALLOWED_HOSTS` | Comma-separated host allowlist; Render's external hostname is added automatically |
@@ -164,7 +165,7 @@ Never point integration tests at a hotel or production database. The tests write
 
 ## Resume-ready description
 
-> Built a multilingual realtime voice-agent portfolio system using LiveKit Agents, Gemini realtime, FastAPI, and PostgreSQL/SQLite; designed tool-grounded reservation workflows with explicit confirmation gates, transaction-safe inventory, staff authentication, a live transcript/latency UI, and containerized web/worker deployment.
+> Built a multilingual realtime voice-agent portfolio system using LiveKit Agents, Gemini Live 1, FastAPI, and PostgreSQL/SQLite; designed tool-grounded reservation workflows with explicit confirmation gates, transaction-safe inventory, staff authentication, a live transcript/latency UI, and containerized web/worker deployment.
 
 Only claim an end-to-end live call, deployed service, measured percentile, real PMS integration, or customer outcome after you have personally deployed and verified it. For a resume bullet with metrics, include the exact test method, call count, model, and region.
 

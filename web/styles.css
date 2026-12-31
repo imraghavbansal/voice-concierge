@@ -219,6 +219,7 @@ input, select {
 }
 input::placeholder { color: #a1a197; }
 input:hover, select:hover { border-color: #b9c5b5; }
+.guest-fields input:read-only { border-style: dashed; color: var(--muted); background: #f2f3ec; cursor: not-allowed; }
 .guest-select { grid-column: 1 / -1; }
 .form-submit { grid-column: 1 / -1; width: 100%; margin-top: 2px; }
 .form-footnote { margin: 13px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }

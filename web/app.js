@@ -114,6 +114,15 @@ async function loadHealth() {
   const badge = $("agentBadge");
   try {
     const health = await api("/api/health");
+    if (health.public_demo_mode && health.demo_booking_identity) {
+      $("guestName").value = health.demo_booking_identity.name;
+      $("guestName").readOnly = true;
+      $("guestPhone").value = health.demo_booking_identity.phone;
+      $("guestPhone").readOnly = true;
+      $("publicDemoIdentity").textContent =
+        ` Hosted demo test identity: ${health.demo_booking_identity.name} / ${health.demo_booking_identity.phone}.`;
+      $("publicDemoIdentity").hidden = false;
+    }
     const configured = health.voice_configured;
     badge.classList.toggle("ready", configured);
     badge.classList.toggle("missing", !configured);

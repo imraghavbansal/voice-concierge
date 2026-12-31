@@ -55,6 +55,10 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(ready.status_code, 200)
         self.assertEqual(ready.json(), {"status": "ready", "database": "sqlite"})
 
+    def test_default_realtime_model_matches_google_plugin_model_id(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(server._configuration()["voice_model"], "gemini-live-1")
+
     def test_availability_rejects_invalid_dates(self):
         response = self.client.get(
             "/api/availability",
@@ -108,6 +112,41 @@ class ServerTests(unittest.TestCase):
             self.client.get("/api/dashboard").json()["summary"]["cancelled"],
             1,
         )
+
+    def test_public_demo_mode_enforces_synthetic_identity_end_to_end(self):
+        identity = {
+            "name": hotel.PUBLIC_DEMO_NAME,
+            "phone": hotel.PUBLIC_DEMO_PHONE,
+        }
+        with mock.patch.dict(os.environ, {"PUBLIC_DEMO_MODE": "true"}):
+            health = self.client.get("/api/health").json()
+            self.assertTrue(health["public_demo_mode"])
+            self.assertEqual(health["demo_booking_identity"], identity)
+
+            created = self.client.post("/api/bookings", json=self.booking_payload(**identity))
+            self.assertEqual(created.status_code, 201)
+            booking = created.json()
+            self.assertEqual(booking["name"], hotel.PUBLIC_DEMO_NAME)
+
+            lookup = self.client.post(
+                "/api/bookings/lookup",
+                json={"reference": booking["ref"], "phone": hotel.PUBLIC_DEMO_PHONE},
+            )
+            self.assertEqual(lookup.status_code, 200)
+
+            rejected_phone = self.client.post(
+                "/api/bookings",
+                json=self.booking_payload(name=hotel.PUBLIC_DEMO_NAME, phone="9876543210"),
+            )
+            self.assertEqual(rejected_phone.status_code, 422)
+            self.assertIn("synthetic test number", rejected_phone.json()["error"])
+
+            rejected_name = self.client.post(
+                "/api/bookings",
+                json=self.booking_payload(name="Asha Rao", phone=hotel.PUBLIC_DEMO_PHONE),
+            )
+            self.assertEqual(rejected_name.status_code, 422)
+            self.assertIn("fictional name", rejected_name.json()["error"])
 
     def test_token_endpoint_does_not_expose_secrets_when_unconfigured(self):
         with mock.patch.dict(

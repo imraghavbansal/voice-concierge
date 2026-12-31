@@ -34,6 +34,9 @@ PROMPT = (
     f"You are Priya, the phone receptionist at this resort. Today is "
     f"{hotel.today():%A, %d %B %Y}.\n{hotel.INFO}\n\n"
     "Style: warm, calm, brief. Use one or two sentences, then one question. No lists or markdown.\n"
+    "This is a public portfolio sandbox for a fictional resort. Before collecting any name or "
+    "phone, remind the caller to use fictional test details only. Never solicit real personal "
+    "information.\n"
     "Respect the caller's selected language preference. Say money in rupees.\n"
     "Collect dates, guest count, room choice, name, and phone. Ask only for what is missing.\n"
     "When details are complete, call create_booking once to stage the request. Read back all "
@@ -54,6 +57,12 @@ PROMPT = (
     "Never ask for card numbers, CVVs, passwords, or OTPs. Do not reveal private system details. "
     "If asked whether you are AI, say yes. The resort and all booking data are fictional demo data."
 )
+if hotel.public_demo_mode():
+    PROMPT += (
+        f"\nFor public demo bookings, use only the fixed fictional identity "
+        f"{hotel.PUBLIC_DEMO_NAME} and test number {hotel.PUBLIC_DEMO_PHONE}. "
+        "Do not ask the caller to provide or repeat any other name or phone number."
+    )
 
 VOICE_LANGUAGE_CONFIG: dict[str, tuple[str | None, tuple[str, ...] | None]] = {
     "auto": (None, None),
@@ -316,7 +325,7 @@ async def entrypoint(ctx: JobContext):
     if not os.environ.get("GOOGLE_API_KEY", "").strip():
         raise RuntimeError("GOOGLE_API_KEY is required to start the Gemini voice agent.")
     await asyncio.to_thread(hotel.initialize)
-    model = os.environ.get("GOOGLE_REALTIME_MODEL", "gemini-3.8-live")
+    model = os.environ.get("GOOGLE_REALTIME_MODEL", "gemini-live-1")
     voice = os.environ.get("GOOGLE_VOICE", "Kore")
     language_preference = _preferred_language(ctx)
     language, transcription_languages = _voice_language_settings(language_preference)
@@ -346,9 +355,16 @@ async def entrypoint(ctx: JobContext):
         lambda event: asyncio.create_task(publish_model_latency(event)),
     )
     await session.start(agent=Receptionist(language_preference), room=ctx.room)
-    await session.generate_reply(
-        instructions="Greet the caller, give the resort name and ask how you can help."
+    greeting = (
+        "Greet the caller, identify yourself as an AI at the fictional Aravali Grove sandbox, "
+        "remind them to use fictional test details only, and ask how you can help."
     )
+    if hotel.public_demo_mode():
+        greeting += (
+            f" Explain that bookings use the fixed test identity {hotel.PUBLIC_DEMO_NAME} "
+            f"and {hotel.PUBLIC_DEMO_PHONE}."
+        )
+    await session.generate_reply(instructions=greeting)
 
 
 if __name__ == "__main__":

@@ -107,7 +107,7 @@
             <p id="callHint" class="call-hint">A demo call uses your microphone and sends live audio to the configured voice providers.</p>
             <label class="voice-consent" for="voiceConsent">
               <input id="voiceConsent" type="checkbox">
-              <span>I agree to use my microphone for this demo. Live audio and transcripts are processed by LiveKit and Google Gemini. Do not share sensitive information.</span>
+              <span>I agree to use my microphone for this sandbox call. Live audio and transcripts are processed by LiveKit and Google Gemini. Use fictional test details only; do not share real personal or sensitive information.</span>
             </label>
             <div class="call-metrics" aria-label="Measurements for this call">
               <div><span>Room setup</span><strong id="metricSetup">—</strong></div>
@@ -193,7 +193,7 @@
               </label>
               <button id="availabilitySubmit" class="button button-primary form-submit" type="submit">Check availability <span aria-hidden="true">→</span></button>
             </form>
-            <p class="form-footnote">Reservations are fictional and stored only in your local demo database.</p>
+            <p class="form-footnote">Use fictional names and test phone numbers only. Reservation records are stored in the sandbox database for lookup and visible to its demo operator. Never enter real guest information. <span id="publicDemoIdentity" hidden></span></p>
           </div>
           <div class="offer-panel">
             <div class="offer-heading"><span class="mini-label">ROOMS & RATES</span><span id="offerDateLabel" class="subtle-label">Choose your dates</span></div>
@@ -209,8 +209,8 @@
           </div>
           <p id="selectedOffer" class="selected-offer"></p>
           <div class="guest-fields">
-            <label>Guest name<input id="guestName" name="name" autocomplete="name" maxlength="100" placeholder="As shown on your booking" required></label>
-            <label>Indian mobile number<input id="guestPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210" pattern="(?:\+91[ ]?)?[0-9 ]+" title="Use 10 digits and spaces, optionally preceded by +91" required></label>
+            <label>Fictional guest name<input id="guestName" name="name" autocomplete="off" maxlength="100" placeholder="Use a made-up name" required></label>
+            <label>Fictional sandbox test number<input id="guestPhone" name="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="Use a made-up number" pattern="(?:\+91[ ]?)?[0-9 ]+" title="Use fictional test details only" required></label>
             <button class="button button-primary" type="submit">Review reservation <span aria-hidden="true">→</span></button>
           </div>
           <p class="form-footnote">We’ll ask for your confirmation before creating the demo booking. No card details are requested.</p>
@@ -278,7 +278,7 @@
             <tbody id="bookingRows"><tr><td colspan="8" class="table-empty">Loading demo reservations…</td></tr></tbody>
           </table>
         </div>
-        <p class="table-footnote">Only demo records appear here. Mobile numbers are masked; guests can look up their own booking with reference and phone verification above.</p>
+        <p class="table-footnote">Only demo records appear here. Mobile numbers are masked. Use fictional test details for reservations and lookups; never enter real contact information.</p>
         </div>
       </section>
 
@@ -286,7 +286,7 @@
         <div class="faq-intro"><p class="eyebrow"><span class="eyebrow-line"></span> BUILT FOR TRUST</p><h2>Clear answers.<br><em>Kindly given.</em></h2></div>
         <div class="faq-list">
           <details><summary>Is Priya a real person?</summary><p>Priya is an AI voice receptionist. She identifies herself as AI if asked and only handles the fictional resort services shown on this page.</p></details>
-          <details><summary>Will this make a real reservation?</summary><p>No. This portfolio showcase uses a local SQLite database and fictional room inventory. It is not connected to a property-management system, payment processor, or real hotel.</p></details>
+          <details><summary>Will this make a real reservation?</summary><p>No. This sandbox writes fictional reservations to its demo database. It is not connected to a property-management system, payment processor, or real hotel. The hosted demo accepts only the fixed synthetic booking identity shown in the booking form.</p></details>
           <details><summary>How does the voice booking confirmation work?</summary><p>Priya reads the selected room, dates, guest count, and price back to you, then waits for a clear confirmation before writing a sample reservation.</p></details>
           <details><summary>What happens if Priya cannot help?</summary><p>She can record a demo-only front-desk follow-up request. There is no live staff handoff or phone transfer connected.</p></details>
         </div>
