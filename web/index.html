@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="Meet Priya, a multilingual AI voice concierge for the fictional Aravali Grove Resort. Explore voice bookings, room availability, and guest support.">
+  <title>Aravali Grove — A warmer welcome, by voice</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.js"></script>
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Aravali Grove home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M6 26c5-1 9-5 10-12 1 7 5 11 10 12M16 14V5m0 9c-4-3-7-3-10-2m10 2c4-3 7-3 10-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span><span class="brand-name">Aravali Grove</span><span class="brand-caption">A fictional retreat · Rajasthan, India</span></span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <nav id="siteNav" class="nav-links" aria-label="Main navigation">
+        <a href="#experience">Meet Priya</a>
+        <a href="#stay">Plan your stay</a>
+        <a href="#guest-services">Guest services</a>
+      </nav>
+      <a class="button button-small button-outline top-cta" href="#experience">Talk to Priya <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE RESORT VOICE CONCIERGE EXPERIENCE</p>
+          <h1>A warmer welcome,<br><em>by voice.</em></h1>
+          <p class="hero-lede">A thoughtful first hello. A room found in seconds. A reservation handled with care. Meet Priya, the multilingual AI receptionist for Aravali Grove.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#experience">Meet your concierge <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="#stay">Explore the experience <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-proof">
+            <span class="proof-icon" aria-hidden="true">✦</span>
+            <span>Natural conversation</span><i></i>
+            <span>Thoughtful service</span><i></i>
+            <span>Always transparent</span>
+          </div>
+        </div>
+        <div class="hero-art" data-reveal aria-label="Illustration of a tranquil resort at dusk">
+          <div class="art-sun"></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <svg class="landscape" viewBox="0 0 650 500" fill="none" role="img" aria-label="Rolling desert hills and a resort beneath the evening sky">
+            <path d="M0 276c88-55 132-36 214 4 69 34 127 34 197-15 80-56 157-43 239 12v223H0V276Z" fill="#C59C68"/>
+            <path d="M0 338c91-68 182-44 262 4 89 54 143 28 213-20 66-45 117-44 175-17v195H0V338Z" fill="#856C50"/>
+            <path d="M0 389c118-61 201-37 281 7 77 43 144 26 211-11 51-28 103-22 158 9v106H0V389Z" fill="#394C3F"/>
+            <path d="M0 435c93-42 173-33 259-1 105 39 183 20 257-7 53-19 95-13 134 5v59H0v-56Z" fill="#253E34"/>
+            <path d="M392 177h128v128H392z" fill="#F2E8D3"/>
+            <path d="M376 184h160l-80-55-80 55Z" fill="#7B5941"/>
+            <path d="M409 204h21v29h-21zm41 0h21v29h-21zm41 0h17v29h-17z" fill="#A98A62"/>
+            <path d="M437 263h37v42h-37z" fill="#745F48"/>
+            <path d="M104 363c16-27 19-52 17-77m0 24c-22-13-31-29-35-44m36 29c14-17 19-34 19-48m-38 76c-15-5-25-14-32-27m31 42c12-11 22-16 36-19" stroke="#344739" stroke-width="7" stroke-linecap="round"/>
+            <path d="M554 386c11-20 13-39 12-58m0 18c-17-9-23-21-26-33m27 21c10-13 14-25 14-36m-28 56c-11-4-18-11-23-20" stroke="#344739" stroke-width="6" stroke-linecap="round"/>
+            <path d="M0 459c106-27 180-7 262 8 95 17 169 9 262-7 46-8 85-7 126 2" stroke="#B99566" stroke-width="2" opacity=".7"/>
+          </svg>
+          <div class="art-label"><span class="art-label-dot"></span><span>Golden hour at Aravali Grove</span></div>
+          <div class="art-card">
+            <span class="art-card-icon" aria-hidden="true">✳</span>
+            <span><strong>Here for every arrival</strong><small>English · Hindi · Hinglish</small></span>
+            <span class="art-card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="art-index">26°55' N · 75°49' E</span>
+        </div>
+      </section>
+
+      <div class="trust-strip" aria-label="Concierge capabilities">
+        <span>THE ARAVALI EXPERIENCE</span>
+        <div><i>01</i> Warm, natural conversation</div>
+        <div><i>02</i> Real-time demo availability</div>
+        <div><i>03</i> Confirmed booking actions</div>
+        <div><i>04</i> Clear human-handoff boundary</div>
+      </div>
+
+      <section id="experience" class="section voice-section">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE CONCIERGE</p>
+          <h2>Good service starts<br>with <em>being heard.</em></h2>
+          <p>Speak naturally. Priya listens, checks the resort’s demo systems, and tells you what she can—and cannot—do.</p>
+        </div>
+        <div class="voice-workspace">
+          <aside class="concierge-card">
+            <div class="concierge-card-top">
+              <span class="concierge-avatar" aria-hidden="true">P</span>
+              <span><strong>Priya</strong><small>AI voice receptionist</small></span>
+              <span id="agentBadge" class="status-badge status-checking"><i></i><span>Checking setup</span></span>
+            </div>
+            <div class="orb-stage">
+              <div class="orb-halo"></div><div class="orb-halo halo-two"></div>
+              <button id="callButton" class="call-button" type="button" aria-label="Start a voice call with Priya">
+                <svg class="call-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.8h3l1.5 4.1-2 1.7a14 14 0 0 0 4.9 4.9l1.7-2 4.1 1.5v3a1.8 1.8 0 0 1-2 1.8A15.2 15.2 0 0 1 5.2 5.8 1.8 1.8 0 0 1 7 3.8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span id="callLabel">Start a call</span>
+              </button>
+            </div>
+            <p id="callStatus" class="call-status" role="status" aria-live="polite">A voice demo starts when you tap the button.</p>
+            <p id="callHint" class="call-hint">A demo call uses your microphone and sends live audio to the configured voice providers.</p>
+            <label class="voice-consent" for="voiceConsent">
+              <input id="voiceConsent" type="checkbox">
+              <span>I agree to use my microphone for this demo. Live audio and transcripts are processed by LiveKit and Google Gemini. Do not share sensitive information.</span>
+            </label>
+            <div class="call-metrics" aria-label="Measurements for this call">
+              <div><span>Room setup</span><strong id="metricSetup">—</strong></div>
+              <div><span>Agent join</span><strong id="metricAgentJoin">—</strong></div>
+              <div><span>Model TTFT</span><strong id="metricModelTtft">—</strong></div>
+              <div><span>First audio (browser)</span><strong id="metricBrowserAudio">—</strong></div>
+            </div>
+            <p class="metrics-note">Measured live for this session. Model TTFT is provider-reported; first audio is browser-observed. No percentile or SLA claims.</p>
+            <label class="language-control" for="voiceLanguage">
+              <span>Conversation language</span>
+              <select id="voiceLanguage" aria-describedby="languageNote">
+                <option value="auto">Auto-detect</option>
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="hinglish">Hinglish</option>
+              </select>
+            </label>
+            <p id="languageNote" class="language-note">Hinglish supports Hindi-English code-switching. Transcripts can be approximate.</p>
+            <div class="concierge-divider"></div>
+            <p class="mini-label">A few things to ask</p>
+            <div class="suggestions">
+              <button class="suggestion" type="button" data-say="What rooms are available for two guests next weekend?">Find a room for two guests <span>↗</span></button>
+              <button class="suggestion" type="button" data-say="What time is check-in, and is breakfast included?">Ask about the stay <span>↗</span></button>
+              <button class="suggestion" type="button" data-say="I'd like to find or manage my booking.">Manage a reservation <span>↗</span></button>
+            </div>
+          </aside>
+
+          <section class="conversation-card" aria-labelledby="transcriptHeading">
+            <div class="panel-heading">
+              <div><p class="mini-label">LIVE SESSION</p><h3 id="transcriptHeading">The conversation</h3></div>
+              <span id="conversationState" class="session-state"><i></i><span>Not connected</span></span>
+            </div>
+            <div id="transcript" class="transcript" aria-live="polite">
+              <div id="transcriptEmpty" class="transcript-empty">
+                <span class="transcript-mark" aria-hidden="true">✳</span>
+                <strong>Your conversation lives here.</strong>
+                <span>Start a call to see the live transcript. It stays in this browser and is not written to the app database.</span>
+              </div>
+            </div>
+            <div class="conversation-footer">
+              <span><i class="privacy-dot"></i>Demo session · no hotel systems connected</span>
+              <span>Live transcription is approximate; a network interruption can cut off a turn. Repeat anything unclear.</span>
+            </div>
+          </section>
+
+          <aside class="activity-card" aria-labelledby="activityHeading">
+            <div class="panel-heading">
+              <div><p class="mini-label">TOOL CALLS</p><h3 id="activityHeading">Behind the conversation</h3></div>
+              <span id="activityCount" class="event-count">0</span>
+            </div>
+            <p class="activity-intro">When Priya checks rates, validates a booking, or asks for confirmation, the action appears here.</p>
+            <div id="activityLog" class="activity-log" aria-live="polite">
+              <p id="activityEmpty" class="activity-empty">Waiting for the first action…</p>
+            </div>
+            <div class="activity-note"><span>✦</span> No booking is written without explicit confirmation.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="stay" class="section stay-section">
+        <div class="section-heading section-heading-row" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> PLAN SOMETHING LOVELY</p>
+            <h2>Find your kind<br>of <em>escape.</em></h2>
+          </div>
+          <p>Explore live demo availability and see the full price before tax. Select a room to review and confirm a sample reservation.</p>
+        </div>
+
+        <div class="booking-studio">
+          <div class="studio-form">
+            <div class="studio-heading">
+              <span class="step-number">01</span><span><strong>Find a room</strong><small>Tell us what your stay looks like</small></span>
+            </div>
+            <form id="availabilityForm" class="form-grid">
+              <label>Check-in<input id="checkIn" name="check_in" type="date" required></label>
+              <label>Check-out<input id="checkOut" name="check_out" type="date" required></label>
+              <label class="guest-select">Guests
+                <select id="guestCount" name="guests" required>
+                  <option value="1">1 guest</option><option value="2" selected>2 guests</option>
+                  <option value="3">3 guests</option><option value="4">4 guests</option>
+                  <option value="5">5 guests</option><option value="6">6 guests</option>
+                </select>
+              </label>
+              <button id="availabilitySubmit" class="button button-primary form-submit" type="submit">Check availability <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="form-footnote">Reservations are fictional and stored only in your local demo database.</p>
+          </div>
+          <div class="offer-panel">
+            <div class="offer-heading"><span class="mini-label">ROOMS & RATES</span><span id="offerDateLabel" class="subtle-label">Choose your dates</span></div>
+            <div id="offers" class="offer-list">
+              <div id="offerEmpty" class="offer-empty"><span>✳</span><strong>Your stay, your pace.</strong><small>Choose dates above to see available rooms.</small></div>
+            </div>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="guest-form" hidden>
+          <div class="studio-heading">
+            <span class="step-number">02</span><span><strong>Make it yours</strong><small>We’ll review every detail before confirming</small></span>
+          </div>
+          <p id="selectedOffer" class="selected-offer"></p>
+          <div class="guest-fields">
+            <label>Guest name<input id="guestName" name="name" autocomplete="name" maxlength="100" placeholder="As shown on your booking" required></label>
+            <label>Indian mobile number<input id="guestPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210" pattern="(?:\+91[ ]?)?[0-9 ]+" title="Use 10 digits and spaces, optionally preceded by +91" required></label>
+            <button class="button button-primary" type="submit">Review reservation <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="form-footnote">We’ll ask for your confirmation before creating the demo booking. No card details are requested.</p>
+        </form>
+      </section>
+
+      <section id="guest-services" class="section services-section">
+        <div class="section-heading section-heading-row" data-reveal>
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> HERE WHEN YOU NEED US</p><h2>Little details,<br><em>well cared for.</em></h2></div>
+          <p>Priya can help with existing sample reservations, resort information, and handoff requests. A real human transfer is not connected in this portfolio build.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-kicker">RESERVATION DESK · 01</span>
+            <h3>Find your booking</h3>
+            <p>Use your reference and the mobile number associated with your sample reservation.</p>
+            <form id="lookupForm" class="lookup-form">
+              <label>Booking reference<input id="lookupRef" name="reference" maxlength="10" placeholder="AG12AB34" autocomplete="off" required></label>
+              <label>Mobile number<input id="lookupPhone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="+91 98765 43210" required></label>
+              <button class="button button-secondary" type="submit">Look up reservation <span aria-hidden="true">→</span></button>
+            </form>
+            <div id="lookupResult" class="lookup-result" role="status" aria-live="polite"></div>
+          </article>
+          <article class="service-card info-card">
+            <span class="service-kicker">THE RESORT · 02</span>
+            <h3>Good to know</h3>
+            <dl class="facts-list">
+              <div><dt>Check-in / check-out</dt><dd>2:00 PM / 11:00 AM</dd></div>
+              <div><dt>Breakfast</dt><dd>Included · 7:30–10:30 AM</dd></div>
+              <div><dt>Pool / spa</dt><dd>7 AM–7 PM / 10 AM–8 PM</dd></div>
+              <div><dt>Cancellation</dt><dd>Free until 48 hours before arrival</dd></div>
+            </dl>
+            <p class="service-note"><span aria-hidden="true">✦</span> Fictional resort details. Taxes are additional; no payments are collected.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section operations-section">
+        <div class="operations-heading">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> THE DEMO DESK</p><h2>A little more <em>in view.</em></h2></div>
+          <div class="dashboard-controls">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="bookingSearch" type="search" placeholder="Search reference, guest, room…" aria-label="Search demo bookings"></label>
+            <label class="date-filter">Stay on <input id="inventoryDate" type="date" aria-label="Dashboard inventory date"></label>
+          </div>
+        </div>
+        <form id="staffLoginForm" class="staff-login-form" hidden>
+          <div><strong>Staff sign-in</strong><p>Sign in to view the private operations dashboard.</p></div>
+          <label>Username<input id="staffUsername" name="username" autocomplete="username" maxlength="100" required></label>
+          <label>Password<input id="staffPassword" name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+          <button class="button button-primary" type="submit">Sign in</button>
+        </form>
+        <p id="staffAuthMessage" class="staff-auth-message" role="status" aria-live="polite" hidden></p>
+        <div class="staff-logout-row"><button id="staffLogout" class="button button-outline button-small" type="button" hidden>Sign out</button></div>
+        <div id="dashboardContent">
+        <div class="metrics-row">
+          <article class="metric-card"><span class="metric-icon" aria-hidden="true">✳</span><span class="metric-value" id="confirmedCount">—</span><span class="metric-label">Confirmed demo stays</span></article>
+          <article class="metric-card"><span class="metric-icon" aria-hidden="true">◉</span><span class="metric-value" id="inventoryCount">—</span><span class="metric-label">Room types in inventory</span></article>
+          <article class="metric-card"><span class="metric-icon" aria-hidden="true">⌁</span><span class="metric-value" id="cancelledCount">—</span><span class="metric-label">Cancelled reservations</span></article>
+          <span id="dashboardUpdated" class="dashboard-updated" role="status" aria-live="polite">Loading the demo desk…</span>
+        </div>
+        <div id="inventoryGrid" class="inventory-grid" aria-label="Room inventory"></div>
+        <div class="booking-table-wrap">
+          <table class="booking-table">
+            <thead><tr><th>Reference</th><th>Guest</th><th>Mobile</th><th>Room</th><th>Stay</th><th>Guests</th><th>Before tax</th><th>Status</th></tr></thead>
+            <tbody id="bookingRows"><tr><td colspan="8" class="table-empty">Loading demo reservations…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Only demo records appear here. Mobile numbers are masked; guests can look up their own booking with reference and phone verification above.</p>
+        </div>
+      </section>
+
+      <section class="section faq-section">
+        <div class="faq-intro"><p class="eyebrow"><span class="eyebrow-line"></span> BUILT FOR TRUST</p><h2>Clear answers.<br><em>Kindly given.</em></h2></div>
+        <div class="faq-list">
+          <details><summary>Is Priya a real person?</summary><p>Priya is an AI voice receptionist. She identifies herself as AI if asked and only handles the fictional resort services shown on this page.</p></details>
+          <details><summary>Will this make a real reservation?</summary><p>No. This portfolio showcase uses a local SQLite database and fictional room inventory. It is not connected to a property-management system, payment processor, or real hotel.</p></details>
+          <details><summary>How does the voice booking confirmation work?</summary><p>Priya reads the selected room, dates, guest count, and price back to you, then waits for a clear confirmation before writing a sample reservation.</p></details>
+          <details><summary>What happens if Priya cannot help?</summary><p>She can record a demo-only front-desk follow-up request. There is no live staff handoff or phone transfer connected.</p></details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 26c5-1 9-5 10-12 1 7 5 11 10 12M16 14V5m0 9c-4-3-7-3-10-2m10 2c4-3 7-3 10-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span><span class="brand-name">Aravali Grove</span><span class="brand-caption">A fictional retreat · Rajasthan, India</span></span>
+      </a>
+      <p>Thoughtful hospitality, imagined.<br><span>Portfolio voice-agent showcase · 2026</span></p>
+      <a class="footer-top" href="#home">Back to top ↑</a>
+    </footer>
+  </div>
+
+  <dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-mark" aria-hidden="true">✳</div>
+    <p class="eyebrow"><span class="eyebrow-line"></span> PLEASE REVIEW</p>
+    <h2 id="dialogTitle">Confirm this action</h2>
+    <div id="dialogBody" class="dialog-body"></div>
+    <div class="dialog-actions">
+      <button id="dialogCancel" class="button button-outline" type="button">Go back</button>
+      <button id="dialogConfirm" class="button button-primary" type="button">Confirm</button>
+    </div>
+    <p class="dialog-footnote">This affects demo data only. No payment will be taken.</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="audioHost" aria-hidden="true"></div>
+</body>
+</html>
