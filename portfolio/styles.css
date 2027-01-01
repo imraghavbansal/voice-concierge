@@ -48,7 +48,7 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 .scene-sun { transform-box: fill-box; transform-origin: center; animation: sun-drift 9s ease-in-out infinite alternate; }
 .scene-glow { animation: glow-breathe 7s ease-in-out infinite alternate; }
 .scene-label, .scene-coordinate { position: absolute; z-index: 1; color: #263d31; font-size: 8px; font-weight: 750; letter-spacing: .11em; text-shadow: 0 1px 8px #f6e9d2; }
-.scene-label { top: 22px; left: 23px; display: flex; align-items: center; gap: 7px; }
+.scene-label { top: 18px; left: 50%; display: flex; align-items: center; gap: 7px; max-width: calc(100% - 28px); padding: 7px 10px; transform: translateX(-50%); border: 1px solid #71533933; border-radius: 999px; background: #f6ecd9e8; white-space: nowrap; }
 .scene-label-dot { width: 6px; height: 6px; border-radius: 50%; background: #715339; }
 .scene-coordinate { right: 18px; bottom: 14px; color: #f8efe0; text-shadow: 0 1px 5px #15291f; }
 .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 18px; color: var(--gold); font-size: 10px; font-weight: 750; letter-spacing: .16em; line-height: 1.5; }
