@@ -24,8 +24,9 @@ services:
       LIVEKIT_URL: ${LIVEKIT_URL:-}
       LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
       LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
-      GOOGLE_REALTIME_MODEL: ${GOOGLE_REALTIME_MODEL:-gemini-3.8-live}
+      GOOGLE_REALTIME_MODEL: ${GOOGLE_REALTIME_MODEL:-gemini-live-1}
       GOOGLE_VOICE: ${GOOGLE_VOICE:-Kore}
+      PUBLIC_DEMO_MODE: ${PUBLIC_DEMO_MODE:-false}
       DATABASE_PATH: ${DATABASE_PATH:-./hotel.sqlite3}
       DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://hotel:${POSTGRES_PASSWORD}@postgres:5432/hotel}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
@@ -53,8 +54,9 @@ services:
       LIVEKIT_URL: ${LIVEKIT_URL:-}
       LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
       LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
-      GOOGLE_REALTIME_MODEL: ${GOOGLE_REALTIME_MODEL:-gemini-3.8-live}
+      GOOGLE_REALTIME_MODEL: ${GOOGLE_REALTIME_MODEL:-gemini-live-1}
       GOOGLE_VOICE: ${GOOGLE_VOICE:-Kore}
+      PUBLIC_DEMO_MODE: ${PUBLIC_DEMO_MODE:-false}
       DATABASE_PATH: ${DATABASE_PATH:-./hotel.sqlite3}
       DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://hotel:${POSTGRES_PASSWORD}@postgres:5432/hotel}
     depends_on:
